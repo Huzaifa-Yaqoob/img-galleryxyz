@@ -50,13 +50,13 @@ export const ImageGallery = ({ onDelete }: ImageGalleryProps) => {
   };
 
   return (
-    <div className="p-6 bg-white rounded-lg shadow-md">
-      <h2 className="text-2xl font-bold mb-6">Image Gallery</h2>
+    <div className="p-6 bg-[var(--background)] rounded-lg shadow-md">
+      <h2 className="text-2xl font-bold mb-6 text-[var(--foreground)]">Image Gallery</h2>
 
       {loading ? (
         <p>Loading images...</p>
       ) : images.length === 0 ? (
-        <p>No images found. Upload some images above.</p>
+        <p className="text-[var(--foreground)]">No images found. Upload some images above.</p>
       ) : (
         <div className="grid grid-cols-2 gap-4">
           {images.map(({ key, url }) => (
@@ -67,7 +67,7 @@ export const ImageGallery = ({ onDelete }: ImageGalleryProps) => {
                 className="w-full h-48 object-cover mb-2"
                 style={{ maxHeight: "200px" }}
               />
-              <span className="text-sm text-gray-600 truncate">{key.split("/").pop()}</span>
+              <span className="text-sm text-[var(--foreground)] truncate">{key.split("/").pop()}</span>
               <button
                 onClick={() => handleDelete(key)}
                 className="mt-2 text-red-600 hover:underline"

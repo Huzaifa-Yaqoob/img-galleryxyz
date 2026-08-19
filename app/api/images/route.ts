@@ -3,13 +3,13 @@ import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import type { NextRequest } from "next/server";
 
 const s3Client = new S3Client({
-  region: process.env.NEXT_PUBLIC_AWS_REGION!,
+  region: process.env.AWS_REGION!,
 });
 
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
-    const bucket = searchParams.get("bucket") || process.env.BUCKET_NAME;
+    const bucket = searchParams.get("bucket") || process.env.AWS_S3_BUCKET_NAME;
 
     if (!bucket) {
       return new Response(JSON.stringify({ error: "Bucket name required" }), {

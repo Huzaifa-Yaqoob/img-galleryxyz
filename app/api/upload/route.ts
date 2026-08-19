@@ -3,7 +3,7 @@ import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import type { NextRequest } from "next/server";
 
 const s3Client = new S3Client({
-  region: process.env.NEXT_PUBLIC_AWS_REGION!,
+  region: process.env.AWS_REGION!,
 });
 
 export async function GET(request: NextRequest) {
@@ -13,7 +13,7 @@ export async function GET(request: NextRequest) {
     const contentType = searchParams.get("contentType") || "image/jpeg";
 
     const command = new PutObjectCommand({
-      Bucket: process.env.BUCKET_NAME!,
+      Bucket: process.env.AWS_S3_BUCKET_NAME!,
       Key: `images/${fileName}`,
       ContentType: contentType,
     });

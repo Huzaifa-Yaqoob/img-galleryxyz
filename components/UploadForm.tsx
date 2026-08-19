@@ -54,8 +54,8 @@ export const UploadForm = ({ onImageUploaded }: UploadFormProps) => {
   };
 
   return (
-    <div className="p-6 bg-white rounded-lg shadow-md max-w-xl mx-auto">
-      <h2 className="text-2xl font-bold mb-4">Upload Image</h2>
+    <div className="p-6 bg-[var(--background)] rounded-lg shadow-md max-w-xl mx-auto">
+      <h2 className="text-2xl font-bold mb-4 text-[var(--foreground)]">Upload Image</h2>
 
       <div className="mb-4">
         <input
@@ -68,10 +68,10 @@ export const UploadForm = ({ onImageUploaded }: UploadFormProps) => {
 
       {file && (
         <div>
-          <p className="text-sm text-gray-600 mb-2">Selected: {file.name}</p>
+          <p className="text-sm text-[var(--foreground)] mb-2">Selected: {file.name}</p>
           <button
             onClick={uploadFile}
-            className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+            className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 dark:hover:bg-blue-500"
           >
             Upload Image
           </button>
